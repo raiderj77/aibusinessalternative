@@ -21,6 +21,7 @@ const companyLinks = [
   { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms of Service' },
+  { href: '/affiliate-disclosure', label: 'Affiliate Disclosure' },
   { href: '/blog', label: 'Blog' },
 ] as const;
 
