@@ -7,7 +7,7 @@ import SchedulingDecisionHelper from '@/components/SchedulingDecisionHelper';
 
 export const revalidate = 86400;
 
-const LAST_UPDATED = '2026-07-05';
+const LAST_UPDATED = '2026-12-02';
 
 // NOTE: affiliateUrl fields point to each company's real official site, not a
 // tracked affiliate link. Reclaim.ai runs an affiliate program via PartnerStack
@@ -25,17 +25,17 @@ const reclaim = {
   priceRange: '$0–$22/mo per seat',
   pricingTiers: [
     { name: 'Lite (Free)', price: '$0/mo' },
-    { name: 'Starter', price: '$10–$12/mo per seat' },
-    { name: 'Business', price: '$15–$18/mo per seat' },
+    { name: 'Starter', price: '$10/mo per seat billed annually ($12/mo billed monthly)' },
+    { name: 'Business', price: '$15/mo per seat billed annually ($18/mo billed monthly)' },
     { name: 'Enterprise', price: '$22/mo per seat' },
   ],
   whoRunsIt: 'You, the software auto-schedules within your existing calendar',
   timeInvestment: 'A short setup connecting your calendar and task tools, then mostly hands-off',
   pros: [
-    'Free tier available, paid plans start around $10/mo per seat',
+    'Free tier available; paid plans start at $10/mo per seat billed annually',
     'Automatically protects focus time and reschedules around new meetings',
     'Syncs with Google Calendar, Outlook, and task tools like Todoist, Asana, and Jira',
-    'Reports an average of 7.6 additional focus hours per week for users',
+    "The ROI calculator on Reclaim's own pricing page illustrates 5.7 more productive hours per week in its example scenario",
   ],
   cons: [
     "It's software, not a person, it won't book travel, make calls, or handle non-calendar admin work",
@@ -80,7 +80,7 @@ const faqItems = [
   {
     question: 'Is Time Etc cheaper than Reclaim.ai?',
     answer:
-      "No. Time Etc starts at $390/mo for 10 hours versus $0–$12/mo for Reclaim.ai's free and entry tiers. You're paying for a real person's time across a broad range of tasks, not just calendar automation.",
+      "No. Time Etc starts at $390/mo for 10 hours versus Reclaim.ai's free tier and a $10/mo-per-seat entry plan (billed annually). You're paying for a real person's time across a broad range of tasks, not just calendar automation.",
   },
   {
     question: 'Can I use both?',
@@ -120,15 +120,28 @@ const faqJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: 'Reclaim.ai and Time Etc Record Under Editorial Review | AI Business Alternative',
-  description: 'This comparison record is paused pending dated primary-source review.',
+  title: 'Reclaim.ai vs Time Etc',
+  description:
+    'Compare Reclaim.ai (free tier; paid plans $10–$22/mo per seat) with Time Etc ($390–$2,160/mo) using current official pricing, who does the work, and your time investment.',
   alternates: {
     canonical: 'https://aibusinessalternative.com/vs/reclaim-ai-vs-time-etc',
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'article',
-    title: 'Reclaim.ai and Time Etc Record Under Editorial Review',
-    description: 'This comparison record is paused pending dated primary-source review.',
+    title: 'Reclaim.ai vs Time Etc',
+    description:
+      'AI calendar software or a human virtual assistant: source-checked pricing and a practical decision guide.',
     url: 'https://aibusinessalternative.com/vs/reclaim-ai-vs-time-etc',
     siteName: 'AI Business Alternative',
   },
@@ -155,7 +168,7 @@ export default function ReclaimVsTimeEtcPage() {
 
           {/* Hero */}
           <section className="pt-8 pb-8 border-b border-black/10">
-            <div className="badge badge-blue mb-4">AI tool vs. human alternative &middot; Scheduling &middot; Updated July 2026</div>
+            <div className="badge badge-blue mb-4">AI tool vs. human alternative &middot; Scheduling &middot; Updated December 2026</div>
             <h1 className="font-display text-[30px] sm:text-[36px] leading-tight tracking-tight mb-3">
               Reclaim.ai or Time Etc: <em className="italic">who should manage your calendar?</em>
             </h1>
@@ -286,7 +299,7 @@ export default function ReclaimVsTimeEtcPage() {
           <section className="py-7">
             <Disclaimer />
             <p className="text-[12px] text-gray-400 mt-4">
-              Pricing verified directly from Reclaim.ai&apos;s and Time Etc&apos;s official pricing pages, July 2026. Prices
+              Pricing verified directly from Reclaim.ai&apos;s and Time Etc&apos;s official pricing pages, December 2026. Prices
               change, so check each provider&apos;s site for current rates before deciding.
             </p>
           </section>

@@ -13,6 +13,11 @@ const INDEXABLE_PATHS = [
   '/vs/jasper-vs-writesonic',
   '/vs/synthesia-vs-heygen',
   '/vs/zapier-vs-make',
+  '/vs/elevenlabs-vs-murf-ai',
+  '/vs/semrush-vs-ahrefs',
+  '/vs/quickbooks-online-vs-1800accountant',
+  '/vs/reclaim-ai-vs-time-etc',
+  '/vs/tidio-vs-time-etc',
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -7,7 +7,7 @@ import DecisionHelper from '@/components/DecisionHelper';
 
 export const revalidate = 86400;
 
-const LAST_UPDATED = '2026-07-04';
+const LAST_UPDATED = '2026-12-02';
 
 // NOTE: affiliateUrl fields point to each company's real official site, not a
 // tracked affiliate link, until the affiliate program applications are approved
@@ -16,13 +16,13 @@ const LAST_UPDATED = '2026-07-04';
 const quickbooks = {
   name: 'QuickBooks Online',
   tagline: 'AI-assisted bookkeeping software you run yourself.',
-  priceRange: '$20–$275/mo',
+  priceRange: '$0–$340/mo',
   pricingTiers: [
-    { name: 'Solopreneur', price: '$20/mo' },
+    { name: 'Free', price: '$0/mo' },
     { name: 'Simple Start', price: '$38/mo' },
-    { name: 'Essentials', price: '$75/mo' },
-    { name: 'Plus', price: '$115/mo' },
-    { name: 'Advanced', price: '$275/mo' },
+    { name: 'Essentials', price: '$85/mo' },
+    { name: 'Plus', price: '$140/mo' },
+    { name: 'Advanced', price: '$340/mo' },
   ],
   whoRunsIt: 'You (or your own bookkeeper/accountant, using the software)',
   timeInvestment: 'A few hours a month, categorizing transactions and reviewing reports',
@@ -73,7 +73,7 @@ const faqItems = [
   {
     question: 'Is 1-800Accountant cheaper than QuickBooks Online?',
     answer:
-      'No. 1-800Accountant starts at $209/mo versus $20/mo for QuickBooks Online\'s cheapest tier. You\'re paying for a human team to do the work, not just software to help you do it yourself.',
+      'No. 1-800Accountant starts at $209/mo, while QuickBooks Online has a free tier and its paid plans start at $38/mo. You\'re paying for a human team to do the work, not just software to help you do it yourself.',
   },
   {
     question: 'Can I use both?',
@@ -113,15 +113,28 @@ const faqJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: 'QuickBooks Online and 1-800Accountant Record Under Editorial Review | AI Business Alternative',
-  description: 'This comparison record is paused pending dated primary-source review.',
+  title: 'QuickBooks Online vs 1-800Accountant',
+  description:
+    'Compare QuickBooks Online (free tier, paid plans $38–$340/mo) with 1-800Accountant ($209–$469/mo) using current official pricing, who does the work, and your time investment.',
   alternates: {
     canonical: 'https://aibusinessalternative.com/vs/quickbooks-online-vs-1800accountant',
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'article',
-    title: 'QuickBooks Online and 1-800Accountant Record Under Editorial Review',
-    description: 'This comparison record is paused pending dated primary-source review.',
+    title: 'QuickBooks Online vs 1-800Accountant',
+    description:
+      'DIY bookkeeping software or a human accounting team: source-checked pricing and a practical decision guide.',
     url: 'https://aibusinessalternative.com/vs/quickbooks-online-vs-1800accountant',
     siteName: 'AI Business Alternative',
   },
@@ -148,7 +161,7 @@ export default function QuickBooksVs1800AccountantPage() {
 
           {/* Hero */}
           <section className="pt-8 pb-8 border-b border-black/10">
-            <div className="badge badge-blue mb-4">AI tool vs. human alternative · Bookkeeping · Updated July 2026</div>
+            <div className="badge badge-blue mb-4">AI tool vs. human alternative · Bookkeeping · Updated December 2026</div>
             <h1 className="font-display text-[30px] sm:text-[36px] leading-tight tracking-tight mb-3">
               QuickBooks Online or 1-800Accountant: <em className="italic">which one should do your books?</em>
             </h1>
@@ -277,7 +290,7 @@ export default function QuickBooksVs1800AccountantPage() {
           <section className="py-7">
             <Disclaimer />
             <p className="text-[12px] text-gray-400 mt-4">
-              Pricing verified directly from QuickBooks Online&apos;s and 1-800Accountant&apos;s official pricing pages, July 2026. Prices change, so check each provider&apos;s site for current rates before deciding.
+              Pricing verified directly from QuickBooks Online&apos;s and 1-800Accountant&apos;s official pricing pages, December 2026. Prices change, so check each provider&apos;s site for current rates before deciding.
             </p>
           </section>
         </div>
