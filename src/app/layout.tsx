@@ -98,6 +98,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
+        <script defer src="https://yfd-umami.vercel.app/script.js" data-website-id="5533a9be-263b-4d8a-a7cf-df15a92c130c"></script>
       </head>
       <body className="min-h-full flex flex-col font-[family-name:var(--font-sans)]">
         <Header />
