@@ -10,6 +10,9 @@ const INDEXABLE_PATHS = [
   '/privacy',
   '/terms',
   '/vs/buffer-vs-fiverr-social-media-manager',
+  '/vs/jasper-vs-writesonic',
+  '/vs/synthesia-vs-heygen',
+  '/vs/zapier-vs-make',
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
