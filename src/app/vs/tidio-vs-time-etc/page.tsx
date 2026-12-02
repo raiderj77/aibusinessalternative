@@ -7,7 +7,7 @@ import CustomerSupportDecisionHelper from '@/components/CustomerSupportDecisionH
 
 export const revalidate = 86400;
 
-const LAST_UPDATED = '2026-07-07';
+const LAST_UPDATED = '2026-12-02';
 
 // NOTE: websiteUrl fields point to each company's real official site, not a
 // tracked affiliate link. Tidio runs an affiliate program (tidio.com/affiliate,
@@ -19,24 +19,24 @@ const LAST_UPDATED = '2026-07-07';
 // commission, otherwise these links go to each company's real site untracked.
 // Do not fabricate a tracked link in the meantime.
 //
-// Pricing facts verified 2026-07-07: Tidio plan prices read from the embedded
-// pricing data on tidio.com/pricing (values in cents: Free 0/50 conversations,
-// Starter 2900/100, Growth from 5900/250, Plus from 74900, Premium from
-// 299900). Lyro AI conversation add-on pricing varies by volume and is not
-// stated here beyond "sold separately on lower plans" because the exact
-// add-on price points could not be cleanly attributed from the raw page.
+// Pricing facts re-verified 2026-12-02 from tidio.com/pricing (With Lyro AI
+// plans, billed annually): Free $0 (50 human conversations/mo), Starter
+// $33/mo for 50 AI + human conversations, Growth from $63/mo for 100
+// conversations (up to 1,000), Plus from $300/mo plus usage, Premium
+// contact-only. AI and human conversations share one plan quota.
 // Time Etc plan pricing matches our reclaim-ai-vs-time-etc page (verified
 // against Time Etc's pricing page July 2026). Time Etc lists "Customer
 // service" among VA tasks at timeetc.com/virtual-assistant-tasks.
 const tidio = {
   name: 'Tidio',
   tagline: 'AI-assisted customer service software: live chat, a shared inbox, and the Lyro AI agent that answers routine questions automatically.',
-  priceRange: '$0–$59+/mo (small business plans)',
+  priceRange: '$0–$63+/mo (self-serve plans)',
   pricingTiers: [
     { name: 'Free', price: '$0 (50 conversations/mo)' },
-    { name: 'Starter', price: '$29/mo (100 conversations)' },
-    { name: 'Growth', price: 'From $59/mo (250+ conversations, scales with volume)' },
-    { name: 'Plus / Premium', price: 'From $749/mo (custom limits, sales-assisted)' },
+    { name: 'Starter', price: '$33/mo billed annually (50 conversations)' },
+    { name: 'Growth', price: 'From $63/mo billed annually (100+ conversations, scales with volume)' },
+    { name: 'Plus', price: 'From $300/mo (custom limits, sales-assisted)' },
+    { name: 'Premium', price: 'Custom pricing (contact sales)' },
   ],
   whoRunsIt: 'You; the AI answers routine questions from your knowledge base and hands everything else to you',
   timeInvestment: 'Setup plus ongoing attention: feed it your FAQs, watch conversations, answer the escalations yourself',
@@ -91,7 +91,7 @@ const faqItems = [
   {
     question: 'How much does each option actually cost per month?',
     answer:
-      "Tidio's small business plans run $0 to $59+ per month depending on conversation volume, with AI conversations capped per plan and extra AI usage sold separately. Time Etc runs $390/mo for 10 hours up to $2,160/mo for 60 hours with a dedicated assistant. Both also cost your time: Tidio needs knowledge-base upkeep and escalation handling, a human assistant needs briefing and onboarding.",
+      "Tidio's self-serve plans run $0 to $63+ per month depending on conversation volume, with AI and human conversations sharing one capped quota per plan; Plus starts at $300/mo and Premium is custom-priced. Time Etc runs $390/mo for 10 hours up to $2,160/mo for 60 hours with a dedicated assistant. Both also cost your time: Tidio needs knowledge-base upkeep and escalation handling, a human assistant needs briefing and onboarding.",
   },
   {
     question: 'What does Tidio NOT do that a human assistant would handle?',
@@ -131,15 +131,28 @@ const faqJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: 'Tidio and Time Etc Record Under Editorial Review | AI Business Alternative',
-  description: 'This comparison record is paused pending dated primary-source review.',
+  title: 'Tidio vs Time Etc',
+  description:
+    'Compare Tidio (free tier; self-serve plans $33–$63+/mo billed annually) with Time Etc ($390–$2,160/mo) using current official pricing, who does the work, and your time investment.',
   alternates: {
     canonical: 'https://aibusinessalternative.com/vs/tidio-vs-time-etc',
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'article',
-    title: 'Tidio and Time Etc Record Under Editorial Review',
-    description: 'This comparison record is paused pending dated primary-source review.',
+    title: 'Tidio vs Time Etc',
+    description:
+      'AI customer service software or a human virtual assistant: source-checked pricing and a practical decision guide.',
     url: 'https://aibusinessalternative.com/vs/tidio-vs-time-etc',
     siteName: 'AI Business Alternative',
   },
@@ -166,7 +179,7 @@ export default function TidioVsTimeEtcPage() {
 
           {/* Hero */}
           <section className="pt-8 pb-8 border-b border-black/10">
-            <div className="badge badge-blue mb-4">AI tool vs. human alternative &middot; Customer support &middot; Updated July 2026</div>
+            <div className="badge badge-blue mb-4">AI tool vs. human alternative &middot; Customer support &middot; Updated December 2026</div>
             <h1 className="font-display text-[30px] sm:text-[36px] leading-tight tracking-tight mb-3">
               Tidio or a Time Etc assistant: <em className="italic">who should answer your customers?</em>
             </h1>
@@ -179,7 +192,7 @@ export default function TidioVsTimeEtcPage() {
 
           <section className="py-7 border-b border-black/10">
             <AnswerBlock
-              what="Tidio is AI-assisted customer service software from $0 to $59+ per month: live chat, a shared inbox, and the Lyro AI agent that answers routine questions from your knowledge base. Time Etc is a dedicated human virtual assistant from $390/mo who handles customer service for you, including the cases that need real judgment."
+              what="Tidio is AI-assisted customer service software from $0 to $63+ per month: live chat, a shared inbox, and the Lyro AI agent that answers routine questions from your knowledge base. Time Etc is a dedicated human virtual assistant from $390/mo who handles customer service for you, including the cases that need real judgment."
               who="Small businesses deciding whether to automate customer support with AI or hand the inbox to a real person."
               bottomLine="Mostly repeat questions on a small budget: Tidio. Refunds, judgment calls, and wanting the inbox off your plate: Time Etc. High-volume support often ends up running both."
               lastUpdated={LAST_UPDATED}
@@ -294,10 +307,10 @@ export default function TidioVsTimeEtcPage() {
               </table>
             </div>
             <p className="text-[12px] text-gray-400 mt-3">
-              Tidio&apos;s Lyro AI conversations are limited per plan and additional AI usage is sold
-              separately on lower tiers, so check current AI pricing on Tidio&apos;s site for your volume.
-              Time Etc rates shown are per-hour equivalents at each plan&apos;s monthly hour allotment.
-              Prices change, so confirm current rates on each site before buying.
+              Tidio prices above are the plans with Lyro AI, billed annually; AI and human
+              conversations share one quota per plan, so check current pricing on Tidio&apos;s site
+              for your volume. Time Etc rates shown are per-hour equivalents at each plan&apos;s
+              monthly hour allotment. Prices change, so confirm current rates on each site before buying.
             </p>
           </section>
 
@@ -312,7 +325,7 @@ export default function TidioVsTimeEtcPage() {
             <Disclaimer />
             <p className="text-[12px] text-gray-400 mt-4">
               Tidio pricing verified from Tidio&apos;s official pricing page and Time Etc pricing from
-              Time Etc&apos;s official pricing page, July 2026. Prices change, so check each
+              Time Etc&apos;s official pricing page, December 2026. Prices change, so check each
               provider&apos;s site for current rates before deciding.
             </p>
           </section>

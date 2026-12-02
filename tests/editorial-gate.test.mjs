@@ -22,19 +22,26 @@ test('every generated content family uses the noindex research archive', () => {
   assert.match(robots, /follow:\s*true/);
 });
 
-test('unreviewed versus routes stay gated while the reviewed Fiverr comparison is published', () => {
+test('unreviewed versus index stays gated while the reviewed comparisons are published', () => {
   const vsIndex = read('src/app/vs/page.tsx');
   assert.match(vsIndex, /unreviewedRobots/);
   assert.match(vsIndex, /ResearchArchive/);
 
   for (const slug of [
+    'elevenlabs-vs-murf-ai',
+    'semrush-vs-ahrefs',
     'quickbooks-online-vs-1800accountant',
     'reclaim-ai-vs-time-etc',
     'tidio-vs-time-etc',
   ]) {
-    const source = read(`src/app/vs/${slug}/layout.tsx`);
-    assert.match(source, /unreviewedRobots/);
-    assert.match(source, /ResearchArchive/);
+    assert.equal(
+      existsSync(join(root, `src/app/vs/${slug}/layout.tsx`)),
+      false,
+      `${slug} gate layout still present`,
+    );
+    const page = read(`src/app/vs/${slug}/page.tsx`);
+    assert.match(page, /robots:\s*{[\s\S]*?index:\s*true/);
+    assert.doesNotMatch(page, /Under Editorial Review/);
   }
 
   const reviewed = read('src/app/vs/buffer-vs-fiverr-social-media-manager/page.tsx');
@@ -50,6 +57,11 @@ test('the sitemap contains the reviewed project, trust, and Fiverr comparison pa
   assert.match(sitemap, /'\/privacy'/);
   assert.match(sitemap, /'\/terms'/);
   assert.match(sitemap, /'\/vs\/buffer-vs-fiverr-social-media-manager'/);
+  assert.match(sitemap, /'\/vs\/elevenlabs-vs-murf-ai'/);
+  assert.match(sitemap, /'\/vs\/semrush-vs-ahrefs'/);
+  assert.match(sitemap, /'\/vs\/quickbooks-online-vs-1800accountant'/);
+  assert.match(sitemap, /'\/vs\/reclaim-ai-vs-time-etc'/);
+  assert.match(sitemap, /'\/vs\/tidio-vs-time-etc'/);
   assert.doesNotMatch(sitemap, /data\/tools|blog-markdown|tools\.map|categories\.map/);
 });
 
@@ -83,9 +95,6 @@ test('paused routes use honest browser metadata', () => {
     'src/app/compare/page.tsx',
     'src/app/compare/[slug]/page.tsx',
     'src/app/vs/page.tsx',
-    'src/app/vs/quickbooks-online-vs-1800accountant/page.tsx',
-    'src/app/vs/reclaim-ai-vs-time-etc/page.tsx',
-    'src/app/vs/tidio-vs-time-etc/page.tsx',
     'src/app/best/page.tsx',
     'src/app/best/[slug]/page.tsx',
     'src/app/alternatives/[slug]/page.tsx',
